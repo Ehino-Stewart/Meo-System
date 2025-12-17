@@ -1,24 +1,2 @@
-# vue-crud
-
-## Project setup
-```
-npm install
-```
-
-### Compiles and hot-reloads for development
-```
-npm run serve
-```
-
-### Compiles and minifies for production
-```
-npm run build
-```
-
-### Lints and fixes files
-```
-npm run lint
-```
-
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+# Meo-System
+一个数据管理系统，使用Element-ui以及Vue制作界面以及完成基础功能。使用Axios以及Mocks模拟前后端数据传输。
