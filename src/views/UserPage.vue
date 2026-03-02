@@ -108,7 +108,7 @@ export default {
             }
 
             if(this.isEditing){
-                const idExists = this.tableForm.some(item => item.id === this.UserForm.id);
+                const idExists = this.tableForm.some((item, index) => index!=this.editingIndex && item.id === this.UserForm.id);
                 if (idExists) {
                     this.$message({
                         message: '编号已存在，请使用其他编号',
@@ -191,7 +191,7 @@ export default {
             dialogFormVisible: false,
             dialogTitle: '新增用户数据',
             isEditing: false,
-            edtingIndex: -1,
+            editingIndex: -1,
             formLabelWidth: '120px',
             UserForm:{
                 id:'',

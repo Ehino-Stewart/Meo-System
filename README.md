@@ -1,24 +1,101 @@
-# vue-crud
+# **后台数据管理系统(Meo-System)**
 
-## Project setup
+该项目是一个基于Vue.js和Element UI构建的后台数据管理系统，提供了常见的数据管理功能模块如增删改查，作为管理系统模板使用。
+
+## **技术栈**
+* 前端框架：Vue2.0
+* UI组件库：Element UI
+* 路由管理：Vue-Router
+* HTTP模拟：Axios
+* 后端数据模拟：Mock.js
+
+## **功能模块**
+
+### **1. 登录**
+* 弹窗式登录（位于头部导航右侧）
+* 使用 Mock.js传输/login请求的数据，并通过登录验证账号密码是否正确
+* 登录成功后用户信息存入`localStorage`，页面刷新保持登录状态
+* 右侧显示用户 ID 和退出按钮
+
+### **2. 首页**
+* 欢迎卡片（显示当前日期）
+* 数据概览（用户总数、部门数量、活跃用户、完成率）
+* 快捷操作卡片（用户管理、部门管理、系统设置）
+* 近期活动时间线
+
+### **3. 部门管理**
+* 部门信息列表（编号、部门名称、人数）
+* 支持按部门名称搜索
+* 新增 / 编辑部门（弹窗表单）
+* 删除部门（二次确认）
+* 数据为前端模拟，刷新页面后重置
+
+### **4. 系统设置**
+* 外观设置：深色模式切换、主题颜色选择
+* 通知设置：系统通知开关
+* 安全设置：自动登出时间选择
+* 数据管理：清除缓存（模拟）
+* 关于系统：版本信息
+* 主题颜色修改后，Element UI 组件（按钮、开关、分页等）及头部导航背景色会同步变化
+* 设置项保存至`localStorage`
+
+## **快速开始**
+
+### **环境要求**
+* Node.js
+* npm或yarn
+
+### **安装步骤**
+```
+git clone https://gitee.com/dorolis/Meo-System.git
+cd vue-element-admin
+```
+
+### **安装依赖**
 ```
 npm install
+# 或
+yarn install
 ```
 
-### Compiles and hot-reloads for development
+### **启动服务器**
 ```
 npm run serve
+# 或
+yarn serve
 ```
 
-### Compiles and minifies for production
+### **访问应用**
+打开浏览器访问`http://localhost:8080`
+
+## **项目结构**
 ```
-npm run build
+text
+
+
+src/
+├── assets/               # 静态资源（图片等）
+├── components/           # 公共组件
+│   ├── HeadNav.vue       # 头部导航
+│   └── NavMenu.vue       # 侧边菜单（需自行实现）
+├── views/                # 页面视图
+│   ├── HomePage.vue      # 首页
+|   ├── UserPage          # 用户管理界面
+|   ├── DepartPage        # 部门管理界面
+│   └── SettingPage       # 系统设置界面
+├── router/               # 路由
+│   └── index.js          # 路由配置
+├── main.js               # 入口文件（包含 Mock 配置）
+└── App.vue               # 根组件
 ```
 
-### Lints and fixes files
-```
-npm run lint
-```
+## **注意事项**
+* ### **登录账号密码**：Mock数据提供了两个测试账号
+  * 账号：`114514`，密码：`114514`
+  * 账号：`1919810`，密码：`1919810`
+* ### **数据管理**：初始数据为前端中锁死数据，刷新页面后数据重置，如要求增删改查功能将数据存入后台，需自行配置后端（接入后端API）。
+* ### **主题颜色**：logo背景色并未调成透明，更改主题色会导致头部导航颜色不符。
 
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+## **自定义扩展**
+* 如有后端需求，可自行修改`main.js`与`Mock.js`中的Mock配置，并替换成真实的Axios请求。
+* `SettingPage`中某些功能只提供了模板，并未完全实现，可自行修改或替换功能。
